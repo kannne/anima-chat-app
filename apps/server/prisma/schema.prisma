@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Character {
+  id           String   @id @default(uuid())
+  name         String
+  description  String   @default("")
+  systemPrompt String   @map("system_prompt")
+  firstMessage String   @default("") @map("first_message")
+  avatar       String?
+  tags         String[] @default([])
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  chats     Chat[]
+  lorebooks Lorebook[]
+
+  @@map("characters")
+}
+
+model Chat {
+  id          String   @id @default(uuid())
+  characterId String   @map("character_id")
+  title       String   @default("New Chat")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  character Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  messages  Message[]
+
+  @@index([characterId, updatedAt(sort: Desc)], name: "idx_chats_character_updated")
+  @@map("chats")
+}
+
+model Message {
+  id        String   @id @default(uuid())
+  chatId    String   @map("chat_id")
+  role      String   // 'user' | 'assistant' | 'system'
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  chat Chat @relation(fields: [chatId], references: [id], onDelete: Cascade)
+
+  @@index([chatId, createdAt(sort: Desc)], name: "idx_messages_chat_created")
+  @@map("messages")
+}
+
+model Lorebook {
+  id          String   @id @default(uuid())
+  characterId String   @map("character_id")
+  name        String   @default("Default")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  character Character  @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  entries   LoreEntry[]
+
+  @@index([characterId], name: "idx_lorebooks_character")
+  @@map("lorebooks")
+}
+
+model LoreEntry {
+  id         String   @id @default(uuid())
+  lorebookId String   @map("lorebook_id")
+  keys       String[]
+  content    String
+  enabled    Boolean  @default(true)
+  priority   Int      @default(0)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  lorebook Lorebook @relation(fields: [lorebookId], references: [id], onDelete: Cascade)
+
+  @@index([lorebookId], name: "idx_lore_entries_lorebook")
+  @@map("lore_entries")
+}
+
+model PromptTemplate {
+  id        String   @id @default(uuid())
+  name      String
+  items     Json     // PromptItem[]
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("prompt_templates")
+}
+
+model Settings {
+  id    String @id @default("default")
+  value Json
+
+  @@map("settings")
+}

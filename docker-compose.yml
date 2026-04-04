@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: anima-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: anima
+      POSTGRES_PASSWORD: anima
+      POSTGRES_DB: anima
+    volumes:
+      - anima-pgdata:/var/lib/postgresql/data
+
+volumes:
+  anima-pgdata:
