@@ -1,26 +1,317 @@
+@import url('//cdn.jsdelivr.net/gh/TetraTheta/RIDIBatang-subset/dist/style/RIDIBatang-subset-web.css');
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ── Anima Custom Theme Variables ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Reading surface */
+  --anima-page: oklch(0.97 0.005 80);
+  --anima-page-alt: oklch(0.95 0.008 80);
+  --anima-ink: oklch(0.2 0.01 60);
+  --anima-ink-muted: oklch(0.45 0.01 60);
+  --anima-ink-faint: oklch(0.65 0.005 60);
+  --anima-accent: oklch(0.55 0.15 250);
+  --anima-accent-hover: oklch(0.48 0.18 250);
+  --anima-divider: oklch(0.88 0.01 80);
+  --anima-gutter: oklch(0.92 0.005 80);
+  --anima-overlay: oklch(0.1 0 0 / 60%);
+
+  /* Spacing */
+  --anima-page-padding: 3rem;
+  --anima-gutter-width: 1px;
+
+  /* Typography */
+  --anima-font-body: "RIDIBatang", "Noto Serif KR", Georgia, serif;
+  --anima-font-ui: "Pretendard Variable", "Pretendard", system-ui, sans-serif;
+  --anima-line-height: 1.9;
+  --anima-letter-spacing: 0.01em;
+}
+
+.dark {
+  --anima-page: oklch(0.16 0.008 260);
+  --anima-page-alt: oklch(0.14 0.01 260);
+  --anima-ink: oklch(0.88 0.01 80);
+  --anima-ink-muted: oklch(0.6 0.01 80);
+  --anima-ink-faint: oklch(0.4 0.008 80);
+  --anima-accent: oklch(0.7 0.14 250);
+  --anima-accent-hover: oklch(0.76 0.16 250);
+  --anima-divider: oklch(0.24 0.01 260);
+  --anima-gutter: oklch(0.12 0.005 260);
+  --anima-overlay: oklch(0.05 0 0 / 70%);
+}
+
+/* ── Example custom theme: Sepia ── */
+[data-theme="sepia"] {
+  --anima-page: oklch(0.94 0.025 75);
+  --anima-page-alt: oklch(0.91 0.03 75);
+  --anima-ink: oklch(0.25 0.04 55);
+  --anima-ink-muted: oklch(0.45 0.03 55);
+  --anima-ink-faint: oklch(0.6 0.02 55);
+  --anima-accent: oklch(0.5 0.12 30);
+  --anima-accent-hover: oklch(0.45 0.14 30);
+  --anima-divider: oklch(0.85 0.03 75);
+  --anima-gutter: oklch(0.88 0.025 75);
+}
+
+[data-theme="sepia"].dark {
+  --anima-page: oklch(0.18 0.02 55);
+  --anima-page-alt: oklch(0.15 0.025 55);
+  --anima-ink: oklch(0.85 0.03 75);
+  --anima-ink-muted: oklch(0.6 0.025 75);
+  --anima-ink-faint: oklch(0.4 0.015 55);
+  --anima-accent: oklch(0.65 0.12 30);
+  --anima-accent-hover: oklch(0.7 0.14 30);
+  --anima-divider: oklch(0.25 0.02 55);
+  --anima-gutter: oklch(0.13 0.015 55);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+
+  --color-anima-page: var(--anima-page);
+  --color-anima-page-alt: var(--anima-page-alt);
+  --color-anima-ink: var(--anima-ink);
+  --color-anima-ink-muted: var(--anima-ink-muted);
+  --color-anima-ink-faint: var(--anima-ink-faint);
+  --color-anima-accent: var(--anima-accent);
+  --color-anima-accent-hover: var(--anima-accent-hover);
+  --color-anima-divider: var(--anima-divider);
+  --color-anima-gutter: var(--anima-gutter);
+  --color-anima-overlay: var(--anima-overlay);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ── Base Styles ── */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Anima Page Styles ── */
+@layer components {
+  .anima-page {
+    background: var(--anima-page);
+    color: var(--anima-ink);
+    font-family: var(--anima-font-body);
+    line-height: var(--anima-line-height);
+    letter-spacing: var(--anima-letter-spacing);
+  }
+
+  .anima-page-alt {
+    background: var(--anima-page-alt);
+  }
+
+  .anima-ui {
+    font-family: var(--anima-font-ui);
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  .anima-gutter {
+    background: var(--anima-gutter);
+    width: var(--anima-gutter-width);
+  }
+
+  /* Page turn animation */
+  .anima-page-enter {
+    animation: pageSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .anima-page-exit {
+    animation: pageSlideOut 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes pageSlideIn {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes pageSlideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+
+  /* Hover menu reveal */
+  .anima-menu-bar {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  .anima-menu-trigger:hover .anima-menu-bar,
+  .anima-menu-bar:hover,
+  .anima-menu-bar:has([data-state="open"]) {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* Message action fade */
+  .anima-message-actions {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .anima-message:hover .anima-message-actions {
+    opacity: 1;
+  }
+
+  /* Scrollbar styling — hidden by default, visible on hover */
+  .anima-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    transition: scrollbar-color 0.2s ease;
+  }
+  .anima-scroll:hover {
+    scrollbar-color: var(--anima-divider) transparent;
+  }
+  .anima-scroll::-webkit-scrollbar {
+    width: 4px;
+  }
+  .anima-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .anima-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+  .anima-scroll:hover::-webkit-scrollbar-thumb {
+    background: var(--anima-divider);
+  }
+  .anima-scroll:hover::-webkit-scrollbar-thumb:hover {
+    background: var(--anima-ink-faint);
+  }
 }
