@@ -1,29 +1,29 @@
 export interface Character {
   id: string
   name: string
+  nameEn?: string | null
+  avatar?: string | null
   description: string
-  systemPrompt: string
   firstMessage: string
-  avatar?: string
-  tags: string[]
+  bindPersonaId?: string | null
   createdAt: Date
   updatedAt: Date
 }
 
 export interface CreateCharacterRequest {
   name: string
-  description: string
-  systemPrompt: string
-  firstMessage: string
+  nameEn?: string
   avatar?: string
-  tags?: string[]
+  description?: string
+  firstMessage?: string
+  bindPersonaId?: string
 }
 
 export interface UpdateCharacterRequest {
   name?: string
+  nameEn?: string | null
+  avatar?: string | null
   description?: string
-  systemPrompt?: string
   firstMessage?: string
-  avatar?: string
-  tags?: string[]
+  bindPersonaId?: string | null
 }

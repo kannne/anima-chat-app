@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useCallback } from "react"
+import { useRef, useState, useCallback } from "react"
 import { SendHorizontal, Loader2 } from "lucide-react"
 
 interface ChatInputProps {
@@ -12,6 +12,7 @@ interface ChatInputProps {
 
 export function ChatInput({ value, onChange, onSend, isLoading }: ChatInputProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const [inputHeight, setInputHeight] = useState<number | undefined>(undefined)
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -23,15 +24,26 @@ export function ChatInput({ value, onChange, onSend, isLoading }: ChatInputProps
     [onSend]
   )
 
+  const MAX_HEIGHT = 200
+
   const handleInput = useCallback(() => {
     const el = textareaRef.current
     if (!el) return
     el.style.height = "auto"
-    el.style.height = `${Math.min(el.scrollHeight, 160)}px`
+    const h = Math.min(el.scrollHeight, MAX_HEIGHT)
+    el.style.height = `${h}px`
+    if (el.scrollHeight > MAX_HEIGHT) {
+      el.style.overflowY = "auto"
+      el.classList.add("anima-scroll")
+    } else {
+      el.style.overflowY = "hidden"
+      el.classList.remove("anima-scroll")
+    }
+    setInputHeight(h)
   }, [])
 
   return (
-    <div className="anima-ui flex items-end gap-2 border-t border-anima-divider bg-anima-page px-4 py-3">
+    <div className="anima-ui flex items-end gap-3 mx-auto w-full max-w-4xl px-2 py-3">
       <textarea
         ref={textareaRef}
         value={value}
@@ -40,12 +52,11 @@ export function ChatInput({ value, onChange, onSend, isLoading }: ChatInputProps
           handleInput()
         }}
         onKeyDown={handleKeyDown}
-        placeholder="메시지를 입력하세요..."
         rows={1}
         disabled={isLoading}
         className="
-          flex-1 resize-none rounded-lg border border-anima-divider bg-anima-page-alt
-          px-4 py-2.5 text-sm text-anima-ink
+          flex-1 resize-none overflow-hidden rounded-xl border border-anima-divider bg-anima-page-alt
+          px-5 py-3 text-lg text-anima-ink font-[family-name:var(--anima-font-body)]
           placeholder:text-anima-ink-faint
           focus:border-anima-accent focus:outline-none
           disabled:opacity-50
@@ -56,18 +67,19 @@ export function ChatInput({ value, onChange, onSend, isLoading }: ChatInputProps
         onClick={onSend}
         disabled={isLoading || !value.trim()}
         className="
-          flex h-10 w-10 shrink-0 items-center justify-center
-          rounded-lg bg-anima-accent text-white
-          transition-colors
+          flex shrink-0 items-center justify-center
+          rounded-xl bg-anima-accent text-white
+          transition-[colors,height] duration-200
           hover:bg-anima-accent-hover
           disabled:opacity-30 disabled:cursor-not-allowed
         "
+        style={{ height: inputHeight, minWidth: 48, minHeight: 48 }}
         aria-label="전송"
       >
         {isLoading ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Loader2 className="h-5 w-5 animate-spin" />
         ) : (
-          <SendHorizontal className="h-4 w-4" />
+          <SendHorizontal className="h-5 w-5" />
         )}
       </button>
     </div>

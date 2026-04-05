@@ -262,21 +262,6 @@
     }
   }
 
-  /* Hover menu reveal */
-  .anima-menu-bar {
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    pointer-events: none;
-  }
-
-  .anima-menu-trigger:hover .anima-menu-bar,
-  .anima-menu-bar:hover,
-  .anima-menu-bar:has([data-state="open"]) {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
 
   /* Message action fade */
   .anima-message-actions {

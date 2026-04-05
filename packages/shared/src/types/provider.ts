@@ -1,8 +1,6 @@
 export type ProviderType =
-  | 'openai'
-  | 'anthropic'
+  | 'openai-compatible'
   | 'google'
-  | 'openrouter'
   | 'custom'
 
 export interface ProviderConfig {

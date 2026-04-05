@@ -2,11 +2,11 @@
 CREATE TABLE "characters" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
-    "description" TEXT NOT NULL DEFAULT '',
-    "system_prompt" TEXT NOT NULL,
-    "first_message" TEXT NOT NULL DEFAULT '',
+    "name_en" TEXT,
     "avatar" TEXT,
-    "tags" TEXT[] DEFAULT ARRAY[]::TEXT[],
+    "description" TEXT NOT NULL DEFAULT '',
+    "first_message" TEXT NOT NULL DEFAULT '',
+    "bind_persona_id" TEXT,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
 
@@ -31,6 +31,7 @@ CREATE TABLE "messages" (
     "role" TEXT NOT NULL,
     "content" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "messages_pkey" PRIMARY KEY ("id")
 );
@@ -50,9 +51,9 @@ CREATE TABLE "lorebooks" (
 CREATE TABLE "lore_entries" (
     "id" TEXT NOT NULL,
     "lorebook_id" TEXT NOT NULL,
-    "keys" TEXT[],
-    "content" TEXT NOT NULL,
-    "enabled" BOOLEAN NOT NULL DEFAULT true,
+    "activation_keys" TEXT[],
+    "contents" TEXT NOT NULL,
+    "always_active" BOOLEAN NOT NULL DEFAULT false,
     "priority" INTEGER NOT NULL DEFAULT 0,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
@@ -65,6 +66,7 @@ CREATE TABLE "prompt_templates" (
     "id" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "items" JSONB NOT NULL,
+    "config" JSONB,
     "is_default" BOOLEAN NOT NULL DEFAULT false,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,

@@ -1,9 +1,9 @@
 export interface LoreEntry {
   id: string
   lorebookId: string
-  keys: string[]
-  content: string
-  enabled: boolean
+  activationKeys: string[]
+  contents: string
+  alwaysActive: boolean
   priority: number
   createdAt: Date
   updatedAt: Date
@@ -18,16 +18,24 @@ export interface Lorebook {
   updatedAt: Date
 }
 
+export interface CreateLorebookRequest {
+  name?: string
+}
+
+export interface UpdateLorebookRequest {
+  name?: string
+}
+
 export interface CreateLoreEntryRequest {
-  keys: string[]
-  content: string
-  enabled?: boolean
+  activationKeys: string[]
+  contents: string
+  alwaysActive?: boolean
   priority?: number
 }
 
 export interface UpdateLoreEntryRequest {
-  keys?: string[]
-  content?: string
-  enabled?: boolean
+  activationKeys?: string[]
+  contents?: string
+  alwaysActive?: boolean
   priority?: number
 }

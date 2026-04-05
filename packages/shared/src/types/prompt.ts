@@ -1,16 +1,8 @@
-export type PromptRole = 'system' | 'user' | 'assistant'
-
-export interface PromptItem {
-  id: string
-  role: PromptRole
-  content: string
-  enabled: boolean
-}
-
 export interface PromptTemplate {
   id: string
   name: string
-  items: PromptItem[]
+  items: unknown
+  config?: unknown
   isDefault: boolean
   createdAt: Date
   updatedAt: Date
@@ -18,10 +10,14 @@ export interface PromptTemplate {
 
 export interface CreatePromptTemplateRequest {
   name: string
-  items: Omit<PromptItem, 'id'>[]
+  items: unknown
+  config?: unknown
+  isDefault?: boolean
 }
 
 export interface UpdatePromptTemplateRequest {
   name?: string
-  items?: Omit<PromptItem, 'id'>[]
+  items?: unknown
+  config?: unknown
+  isDefault?: boolean
 }

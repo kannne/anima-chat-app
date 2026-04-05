@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
-import type { ChatMessage } from "@/hooks/useChat"
+import type { ChatMessage } from "@/types/chat"
 import {
   Copy, Pencil, Trash2, Languages, RotateCcw, MoreHorizontal,
 } from "lucide-react"
