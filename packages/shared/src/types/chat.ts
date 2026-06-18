@@ -13,6 +13,7 @@ export interface Message {
   chatId: string
   role: MessageRole
   content: string
+  translatedContent?: string | null
   createdAt: Date
   updatedAt: Date
 }

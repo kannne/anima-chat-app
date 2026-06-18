@@ -187,9 +187,9 @@ export function TopMenuBar({ characters, selectedCharacterId, onSelectCharacter,
           <div className="h-4 w-px bg-anima-divider" />
 
           {/* 설정 */}
-          <button className={menuBtnClass} title="설정">
+          <a href="/settings" className={menuBtnClass} title="설정">
             <Settings className="h-4 w-4" />
-          </button>
+          </a>
         </div>
       </div>
       </div>

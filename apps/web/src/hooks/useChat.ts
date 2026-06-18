@@ -45,6 +45,10 @@ export function useChat(characterId: string | null) {
   const [pages, setPages] = useState<PageContent[]>([])
   const [layoutVersion, setLayoutVersion] = useState(0)
 
+  // ── Swipe(리롤) 상태 ──
+  const [swipeCandidates, setSwipeCandidates] = useState<string[]>([])
+  const [swipeIndex, setSwipeIndex] = useState(0)
+
   const readingAreaRef = useRef<HTMLDivElement>(null)
   const measureRef = useRef<HTMLDivElement | null>(null)
   const pageDimsRef = useRef<PageDims | null>(null)
@@ -202,6 +206,62 @@ export function useChat(characterId: string | null) {
     }
   }, [totalTurns, turns, computePages])
 
+  // ── Swipe(리롤) ──
+
+  /** 마지막 turn의 assistant content를 교체하는 헬퍼 */
+  const replaceLastAssistantContent = useCallback((content: string) => {
+    setTurns(prev => {
+      const updated = [...prev]
+      const last = { ...updated[updated.length - 1] }
+      last.assistant = { ...last.assistant, content }
+      updated[updated.length - 1] = last
+      return updated
+    })
+  }, [])
+
+  const regenerate = useCallback(async () => {
+    if (isLoading || turns.length === 0 || !chatId) return
+
+    setIsLoading(true)
+    try {
+      // swipe가 처음이면 현재 응답을 후보 배열에 넣기
+      if (swipeCandidates.length === 0) {
+        const currentContent = turns[turns.length - 1].assistant.content
+        setSwipeCandidates([currentContent])
+      }
+
+      const result = await api.post<{ messageId: string; content: string }>(
+        `/chats/${chatId}/regenerate`, {}
+      )
+
+      setSwipeCandidates(prev => [...prev, result.content])
+      setSwipeIndex(prev => prev + 1)
+      replaceLastAssistantContent(result.content)
+    } catch (err) {
+      console.error("리롤 실패:", err)
+    } finally {
+      setIsLoading(false)
+    }
+  }, [isLoading, turns, chatId, swipeCandidates.length, replaceLastAssistantContent])
+
+  const swipePrev = useCallback(() => {
+    if (swipeIndex <= 0 || swipeCandidates.length === 0) return
+    const newIndex = swipeIndex - 1
+    setSwipeIndex(newIndex)
+    replaceLastAssistantContent(swipeCandidates[newIndex])
+  }, [swipeIndex, swipeCandidates, replaceLastAssistantContent])
+
+  const swipeNext = useCallback(() => {
+    if (swipeCandidates.length === 0 || swipeIndex >= swipeCandidates.length - 1) {
+      // 후보가 없거나 마지막이면 새 리롤
+      regenerate()
+      return
+    }
+    const newIndex = swipeIndex + 1
+    setSwipeIndex(newIndex)
+    replaceLastAssistantContent(swipeCandidates[newIndex])
+  }, [swipeCandidates, swipeIndex, regenerate, replaceLastAssistantContent])
+
   // ── 메시지 전송 ──
 
   const sendMessage = useCallback(async () => {
@@ -212,6 +272,15 @@ export function useChat(characterId: string | null) {
     setInputValue("")
 
     try {
+      // swipe 확정: 현재 선택된 응답을 DB에 반영
+      if (swipeCandidates.length > 0) {
+        const currentTurn = turns[turns.length - 1]
+        await api.patch(`/messages/${currentTurn.assistant.id}`, {
+          content: swipeCandidates[swipeIndex],
+        })
+        setSwipeCandidates([])
+        setSwipeIndex(0)
+      }
       let currentChatId = chatId
       if (!currentChatId) {
         const chat = await api.post<Chat>(`/characters/${characterId}/chats`, {})
@@ -219,10 +288,10 @@ export function useChat(characterId: string | null) {
         setChatId(currentChatId)
       }
 
-      await api.post(`/chats/${currentChatId}/messages`, { role: "user", content })
+      // AI 응답 생성 (유저 메시지 저장 + AI 호출 + 응답 저장을 서버에서 일괄 처리)
+      await api.post(`/chats/${currentChatId}/generate`, { content })
 
-      // TODO: Phase 5에서 AI 응답 구현
-      // 지금은 메시지 목록 새로고침
+      // 메시지 목록 새로고침
       const messages = await api.get<Message[]>(`/chats/${currentChatId}/messages`)
       const newTurns = messagesToTurns(messages)
       setTurns(newTurns)
@@ -233,7 +302,7 @@ export function useChat(characterId: string | null) {
     } finally {
       setIsLoading(false)
     }
-  }, [inputValue, isLoading, characterId, chatId])
+  }, [inputValue, isLoading, characterId, chatId, swipeCandidates, swipeIndex, turns])
 
   return {
     chatId, turns, currentTurn,
@@ -245,5 +314,7 @@ export function useChat(characterId: string | null) {
     inputValue, setInputValue,
     isLoading, sendMessage,
     readingAreaRef,
+    regenerate, swipePrev, swipeNext,
+    swipeCandidates, swipeIndex,
   }
 }
